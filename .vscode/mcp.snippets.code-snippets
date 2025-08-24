@@ -1,0 +1,27 @@
+{
+	"mcp-tool": {
+		"scope": "javascript,typescript",
+		"prefix": "server.tool",
+		"body": [
+			"mcp.tool(",
+			"  '${1:getWeather}',",
+			"  '${2:Get current weather by city name}',",
+			"  {",
+			"    ${3:city}: z.string().describe('${4:Name of the city to get weather information}')",
+			"  },",
+			"  async ({${5:city}}) => {",
+			"    const ${6:weatherData} = await ${7:getWeatherByCity}(${5:city});",
+			"    return {",
+			"      content: [",
+			"        {",
+			"          type: 'text',",
+			"          text: JSON.stringify(${6:weatherData})",
+			"        }",
+			"      ]",
+			"    }",
+			"  }",
+			")"
+		],
+		"description": "server.tool boilerplate — replace placeholders (tab through) with your values"
+	}
+}
